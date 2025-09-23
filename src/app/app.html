@@ -1,0 +1,114 @@
+<!-- الحاوية الرئيسية للتطبيق مع دعم الوضع الليلي -->
+<div class="weather-container" [class.dark-mode]="isDarkMode">
+  
+  <!-- رأس التطبيق -->
+  <div class="header">
+    <!-- عنوان التطبيق مع أيقونة -->
+    <h1>
+      <i class="weather-icon">🌤️</i>
+      تطبيق الطقس
+    </h1>
+    
+    <!-- زر تبديل الوضع الليلي/النهاري -->
+    <button class="toggle-btn" (click)="toggleDarkMode()" [title]="isDarkMode ? 'التبديل للوضع النهاري' : 'التبديل للوضع الليلي'">
+      <i class="mode-icon">{{ isDarkMode ? '☀️' : '🌙' }}</i>
+      <span *ngIf="!isDarkMode">وضع ليلي</span>
+      <span *ngIf="isDarkMode">وضع نهاري</span>
+    </button>
+  </div>
+
+  <!-- قسم البحث عن الطقس -->
+  <div class="search-section">
+    <div class="search-box">
+      <!-- مجموعة حقل الإدخال -->
+      <div class="input-group">
+        <i class="search-icon">🔍</i>
+        <input 
+          type="text" 
+          [(ngModel)]="cityName" 
+          placeholder="ادخل اسم المدينة باللغة الإنجليزية"
+          (keyup.enter)="searchWeather()"
+          [disabled]="isLoading"
+        />
+        <!-- زر مسح البحث -->
+        <button 
+          *ngIf="cityName.trim()" 
+          class="clear-btn" 
+          (click)="clearSearch()"
+          title="مسح البحث"
+        >
+          ✕
+        </button>
+      </div>
+      
+      <!-- زر البحث -->
+      <button 
+        (click)="searchWeather()" 
+        [disabled]="isLoading || !cityName.trim()"
+        class="search-btn"
+      >
+        <i class="btn-icon">{{ isLoading ? '⏳' : '🔍' }}</i>
+        {{ isLoading ? 'جاري البحث...' : 'بحث' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- مؤشر التحميل -->
+  <div *ngIf="isLoading" class="loading-container">
+    <div class="loading-spinner"></div>
+    <p class="loading-message">جارٍ جلب بيانات الطقس...</p>
+  </div>
+
+  <!-- رسالة الخطأ -->
+  <div *ngIf="error" class="error-container">
+    <i class="error-icon">⚠️</i>
+    <p class="error-message">{{ error }}</p>
+    <button class="close-error-btn" (click)="clearError()" title="إغلاق">
+      ✕
+    </button>
+  </div>
+
+  <!-- بطاقة معلومات الطقس -->
+  <div *ngIf="weatherData" class="weather-card">
+    <!-- رأس بطاقة الطقس -->
+    <div class="weather-header">
+      <h2 class="city-name">
+        <i class="city-icon">🏙️</i>
+        {{ cityName }}
+      </h2>
+    </div>
+    
+    <!-- معلومات الطقس -->
+    <div class="weather-info">
+      <!-- قسم درجة الحرارة -->
+      <div class="temperature-section">
+        <div class="temperature-display">
+          <span class="temperature">{{ weatherData.current_weather.temperature }}°C</span>
+          <span class="temp-label">درجة الحرارة</span>
+        </div>
+      </div>
+      
+      <!-- تفاصيل الطقس الإضافية -->
+      <div class="weather-details">
+        <!-- سرعة الرياح -->
+        <div class="detail-item">
+          <i class="detail-icon">💨</i>
+          <span class="detail-label">سرعة الرياح:</span>
+          <span class="detail-value">{{ weatherData.current_weather.windspeed }} كم/س</span>
+        </div>
+        
+        <!-- حالة الطقس -->
+        <div class="detail-item" *ngIf="weatherData.current_weather.weathercode">
+          <i class="detail-icon">🌤️</i>
+          <span class="detail-label">الحالة:</span>
+          <span class="detail-value">{{ getWeatherDescription(weatherData.current_weather.weathercode) }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- تذييل التطبيق -->
+  <div class="footer">
+    <p class="footer-text"> تطبيق الطقس - مصمم بـ ❤️Ahmed Alzain</p>
+  </div>
+</div>

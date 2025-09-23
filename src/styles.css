@@ -1,0 +1,17 @@
+/* 
+ * الأنماط العامة للتطبيق
+ * يمكن إضافة أنماط عامة هنا واستيراد ملفات أنماط أخرى
+ */
+
+/* إعدادات عامة للجسم */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* إخفاء شريط التمرير في المتصفحات الحديثة */
+::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
